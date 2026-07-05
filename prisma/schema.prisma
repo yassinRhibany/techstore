@@ -1,0 +1,85 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// تحديد صلاحيات المستخدمين
+enum Role {
+  USER
+  ADMIN
+}
+
+// حالات الطلب المختلفة
+enum OrderStatus {
+  PENDING     // قيد الانتظار
+  PROCESSING  // قيد المعالجة
+  SHIPPED     // تم الشحن
+  DELIVERED   // تم التسليم
+  CANCELLED   // ملغي
+}
+
+// 1. جدول المستخدمين (Users)
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // سنقوم بتشفيرها لاحقاً باستخدام bcrypt
+  name      String?
+  role      Role     @default(USER)
+  orders    Order[]  // علاقة (One-to-Many) مع الطلبات
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 2. جدول التصنيفات (Categories)
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  slug      String    @unique // الرابط اللطيف للمنتج في الـ URL
+  products  Product[] // علاقة (One-to-Many) مع المنتجات
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+// 3. جدول المنتجات (Products)
+model Product {
+  id          String      @id @default(uuid())
+  name        String
+  slug        String      @unique
+  description String
+  price       Decimal     @db.Decimal(10, 2) // أفضل من Float لمنع مشاكل التقريب المالي
+  images      String[]    // ميزة ممتازة في PostgreSQL لدعم مصفوفات النصوص برمجياً لتخزين روابط الصور
+  stock       Int         @default(0)        // كمية المخزون الحالي
+  categoryId  String
+  category    Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  orderItems  OrderItem[] // علاقة مع تفاصيل الطلبات
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+// 4. جدول الطلبات الرئيسي (Orders)
+model Order {
+  id         String      @id @default(uuid())
+  userId     String
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status     OrderStatus @default(PENDING)
+  totalPrice Decimal     @db.Decimal(10, 2)
+  address    String      // عنوان الشحن
+  phone      String      // رقم التواصل
+  items      OrderItem[] // علاقة (One-to-Many) مع تفاصيل المنتجات داخل الطلب
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+// 5. جدول تفاصيل الطلب (OrderItem) - لمنع تداخل البيانات عند تغيير أسعار المنتجات مستقبلاً
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity  Int     // الكمية المطلوبة من هذا المنتج
+  price     Decimal @db.Decimal(10, 2) // سعر المنتج لحظة الشراء لحفظ السجل المالي بدقة
+}
