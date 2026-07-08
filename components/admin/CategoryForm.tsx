@@ -56,8 +56,8 @@ export default function CategoryForm() {
   }
 
   return (
-    <div className="max-w-md mx-auto p-6 bg-white rounded-lg shadow-md border border-gray-200 mt-10">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800">إضافة تصنيف جديد</h2>
+    <div className="max-w-md  p-6 rounded-lg bg-card text-card-foreground border-border ">
+      {/* <h2 className="text-2xl font-bold mb-6 text-foreground">إضافة تصنيف جديد</h2> */}
       
       {/* رسالة النجاح أو الخطأ */}
       {message && (
@@ -71,7 +71,7 @@ export default function CategoryForm() {
         
         {/* حقل اسم التصنيف */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">اسم التصنيف</label>
+          <label className="block text-sm font-medium text-muted-foreground mb-1">اسم التصنيف</label>
           <input
             {...register("name")}
             placeholder="مثال: لابتوبات، هواتف..."
@@ -82,11 +82,11 @@ export default function CategoryForm() {
 
         {/* حقل الرابط (Slug) */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">الرابط اللطيف (Slug)</label>
+          <label className="block text-sm font-medium text-muted-foreground mb-1">الرابط اللطيف (Slug)</label>
           <input
             {...register("slug")}
             placeholder="مثال: laptops"
-            className={`w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.slug ? "border-red-500" : "border-gray-300"}`}
+            className={`w-full p-2 border bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.slug ? "border-red-500" : "border-input"}`}
           />
           {errors.slug && <p className="text-red-500 text-sm mt-1">{errors.slug.message}</p>}
           <p className="text-gray-400 text-xs mt-1">يُستخدم في الرابط: yoursite.com/category/laptops</p>

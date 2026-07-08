@@ -34,7 +34,6 @@ export default function ProductForm({ categories }: { categories: { id: string, 
     setMessage(null)
 
     try {
-      // تحويل النص الذي يحتوي على الروابط إلى مصفوفة (Array)
       const imagesArray = data.images.split(",").map(url => url.trim()).filter(url => url !== "")
 
       const result = await createProduct({
@@ -56,11 +55,13 @@ export default function ProductForm({ categories }: { categories: { id: string, 
   }
 
   return (
-    <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-md border border-gray-200 mt-10">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800">إضافة منتج جديد</h2>
+    // استخدام bg-card و text-card-foreground للخلفية والنصوص
+    <div className="max-w-2xl mx-auto p-6 bg-card text-card-foreground rounded-lg shadow-sm border border-border mt-10">
+      <h2 className="text-2xl font-bold mb-6 text-foreground">إضافة منتج جديد</h2>
       
+      {/* تحديث ألوان رسائل النجاح والخطأ لتتناسب مع الدارك مود */}
       {message && (
-        <div className={`p-3 mb-4 rounded ${message.type === "success" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+        <div className={`p-3 mb-4 rounded-md text-sm font-medium ${message.type === "success" ? "bg-green-500/15 text-green-600 dark:text-green-400" : "bg-destructive/15 text-destructive"}`}>
           {message.text}
         </div>
       )}
@@ -68,53 +69,86 @@ export default function ProductForm({ categories }: { categories: { id: string, 
       <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 gap-4">
         
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">اسم المنتج</label>
-          <input {...register("name")} className="w-full p-2 border rounded-md" placeholder="مثال: لابتوب ديل XPS" />
-          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
+          <label className="block text-sm font-medium text-foreground mb-1">اسم المنتج</label>
+          <input 
+            {...register("name")} 
+            className="w-full p-2 border border-input bg-background rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" 
+            placeholder="مثال: لابتوب ديل XPS" 
+          />
+          {errors.name && <p className="text-destructive text-sm mt-1">{errors.name.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">الرابط اللطيف (Slug)</label>
-          <input {...register("slug")} className="w-full p-2 border rounded-md" placeholder="dell-xps-15" />
-          {errors.slug && <p className="text-red-500 text-sm mt-1">{errors.slug.message}</p>}
+          <label className="block text-sm font-medium text-foreground mb-1">الرابط اللطيف (Slug)</label>
+          <input 
+            {...register("slug")} 
+            className="w-full p-2 border border-input bg-background rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" 
+            placeholder="dell-xps-15" 
+          />
+          {errors.slug && <p className="text-destructive text-sm mt-1">{errors.slug.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">التصنيف</label>
-          <select {...register("categoryId")} className="w-full p-2 border rounded-md bg-white">
+          <label className="block text-sm font-medium text-foreground mb-1">التصنيف</label>
+          <select 
+            {...register("categoryId")} 
+            className="w-full p-2 border border-input bg-background rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          >
             <option value="">اختر التصنيف...</option>
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>{cat.name}</option>
             ))}
           </select>
-          {errors.categoryId && <p className="text-red-500 text-sm mt-1">{errors.categoryId.message}</p>}
+          {errors.categoryId && <p className="text-destructive text-sm mt-1">{errors.categoryId.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">السعر ($)</label>
-          <input type="number" step="0.01" {...register("price")} className="w-full p-2 border rounded-md" />
-          {errors.price && <p className="text-red-500 text-sm mt-1">{errors.price.message}</p>}
+          <label className="block text-sm font-medium text-foreground mb-1">السعر ($)</label>
+          <input 
+            type="number" 
+            step="0.01" 
+            {...register("price")} 
+            className="w-full p-2 border border-input bg-background rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" 
+          />
+          {errors.price && <p className="text-destructive text-sm mt-1">{errors.price.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">المخزون المتوفر</label>
-          <input type="number" {...register("stock")} className="w-full p-2 border rounded-md" />
-          {errors.stock && <p className="text-red-500 text-sm mt-1">{errors.stock.message}</p>}
+          <label className="block text-sm font-medium text-foreground mb-1">المخزون المتوفر</label>
+          <input 
+            type="number" 
+            {...register("stock")} 
+            className="w-full p-2 border border-input bg-background rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" 
+          />
+          {errors.stock && <p className="text-destructive text-sm mt-1">{errors.stock.message}</p>}
         </div>
 
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">الوصف</label>
-          <textarea {...register("description")} rows={3} className="w-full p-2 border rounded-md" />
-          {errors.description && <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>}
+          <label className="block text-sm font-medium text-foreground mb-1">الوصف</label>
+          <textarea 
+            {...register("description")} 
+            rows={3} 
+            className="w-full p-2 border border-input bg-background rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" 
+          />
+          {errors.description && <p className="text-destructive text-sm mt-1">{errors.description.message}</p>}
         </div>
 
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">روابط الصور (افصل بينها بفاصلة , )</label>
-          <input {...register("images")} className="w-full p-2 border rounded-md" placeholder="https://image1.jpg, https://image2.jpg" />
-          {errors.images && <p className="text-red-500 text-sm mt-1">{errors.images.message}</p>}
+          <label className="block text-sm font-medium text-foreground mb-1">روابط الصور (افصل بينها بفاصلة , )</label>
+          <input 
+            {...register("images")} 
+            className="w-full p-2 border border-input bg-background rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" 
+            placeholder="https://image1.jpg, https://image2.jpg" 
+          />
+          {errors.images && <p className="text-destructive text-sm mt-1">{errors.images.message}</p>}
         </div>
 
-        <button type="submit" disabled={isLoading} className="md:col-span-2 mt-4 bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50">
+        {/* استخدام bg-primary بدل الألوان الثابتة للزر */}
+        <button 
+          type="submit" 
+          disabled={isLoading} 
+          className="md:col-span-2 mt-4 bg-primary text-primary-foreground font-bold py-2 px-4 rounded-md hover:bg-primary/90 disabled:opacity-50 transition-colors"
+        >
           {isLoading ? "جاري الحفظ..." : "حفظ المنتج"}
         </button>
       </form>

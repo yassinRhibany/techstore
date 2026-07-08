@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { ModeToggle } from "../modeTheme/ModeToggle"
 
 export default function Navbar() {
   return (
@@ -25,7 +26,7 @@ export default function Navbar() {
         <form className="hidden md:block">
           <div className="relative">
             {/* الأيقونة عاليمين لأنو الاتجاه RTL */}
-            <Search className="absolute right-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute top-2.5 right-2.5 h-4 w-4 text-muted-foreground" />
             <input
               type="search"
               placeholder="بحث..."
@@ -37,7 +38,7 @@ export default function Navbar() {
 
       {/* القسم اليسار: الإشعارات وحساب المدير */}
       <div className="flex items-center gap-4">
-        
+        <ModeToggle />
         {/* زر الإشعارات مع نقطة حمراء صغيرة (Badge) */}
         <Button variant="outline" size="icon" className="relative">
           <Bell className="h-5 w-5" />

@@ -10,7 +10,7 @@ export default async function ProductsPage() {
       <h1 className="text-3xl font-bold mb-4">إدارة المنتجات</h1>
       
       {categories.length === 0 ? (
-        <div className="p-4 bg-yellow-100 text-yellow-800 rounded-md">
+        <div className="p-4 bg-destructive text-destructive-foreground  rounded-md">
           يجب إضافة تصنيف واحد على الأقل قبل التمكن من إضافة المنتجات.
         </div>
       ) : (

@@ -38,7 +38,8 @@ model Category {
   id        String    @id @default(uuid())
   name      String    @unique
   slug      String    @unique // الرابط اللطيف للمنتج في الـ URL
-  products  Product[] // علاقة (One-to-Many) مع المنتجات
+  products  Product[] // علاقة (One-to-Many) مع المنتجات2 
+  isActive  Boolean   @default(true) // 👈 الحقل الجديد (الافتراضي مفعل)
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 }

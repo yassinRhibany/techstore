@@ -7,7 +7,7 @@ import Sidebar from "@/components/admin/Sidebar";
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     // استخدام dir="rtl" لضمان دعم اللغة العربية والاتجاه من اليمين لليسار
-    <div className=" min-h-screen bg-gray-50" dir="rtl">
+<div className=" min-h-screen bg-muted/40" dir="rtl">
       <Navbar/>
       <div className="flex">
       <Sidebar/>
